@@ -17,26 +17,19 @@ npm run build
 npm run preview
 ```
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Connect the GitHub repository in Cloudflare Workers & Pages and create a Pages project.
+Connect the GitHub repository to Workers Builds. Select `cloudflare-portfolio` as the production branch.
 
-- Framework preset: React (Vite)
+- Worker name: `bhanu-dev-portfolio`
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Root directory: repository root
 
-Cloudflare Pages provides SPA fallback when there is no root `404.html`. React Router handles resource routes and the in-app not-found page.
+`wrangler.jsonc` configures the Worker entry point, Vite's `dist` assets and SPA fallback. The Worker handles `/api/contact` using the shared contact handler.
 
-The contact form uses an existing Make webhook. Test delivery after deployment. Its URL is currently included in the client bundle. For production abuse protection, move the webhook behind a server-side endpoint with validation and rate limiting.
+Set `MAKE_WEBHOOK_URL` as a runtime secret under the Worker's Settings → Variables and Secrets. Use a new Make webhook if the old one was exposed. Never commit the URL or use a `VITE_` variable for it. Configure rate limiting for the contact endpoint before production use.
+
+For local frontend development, run `npm run dev`. To test the Worker locally, build first and run `npx wrangler dev`, with a local `.dev.vars` file for the secret.
 
 Project showcase links may point to independently hosted Vercel apps. Update those links when the individual projects move.
-
-Cloudflare documentation
-
-- https://developers.cloudflare.com/pages/configuration/build-configuration/
-- https://developers.cloudflare.com/pages/configuration/serving-pages/
-
-### Contact form configuration
-
-Set `MAKE_WEBHOOK_URL` as an encrypted secret in the Cloudflare Pages project settings. The Pages Function at `/api/contact` forwards validated requests to Make. Configure Cloudflare rate limiting for this endpoint before production use. For local contact testing, use the Cloudflare Pages development server with a local secret in `.dev.vars` (never commit this file).
