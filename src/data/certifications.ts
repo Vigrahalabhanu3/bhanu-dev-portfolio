@@ -11,6 +11,24 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    title: "Aptitude Module Completion",
+    provider: "Codegnan IT Solutions",
+    year: "2026",
+    issuedOn: "22 December 2026",
+    credentialId: "CG2026CGH3543",
+    image: "/certificates/codegnan-aptitude.png",
+    link: "/certificates/codegnan-aptitude.png",
+  },
+  {
+    title: "MySQL Module Completion",
+    provider: "Codegnan IT Solutions",
+    year: "2026",
+    issuedOn: "22 December 2026",
+    credentialId: "CG2026CGH3543",
+    image: "/certificates/codegnan-mysql.png",
+    link: "/certificates/codegnan-mysql.png",
+  },
+  {
     title: "Full Stack Web Development Hybrid Training Program",
     provider: "FutureSkills Prime · nasscom",
     year: "2026",

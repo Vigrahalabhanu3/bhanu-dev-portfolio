@@ -45,7 +45,7 @@ export default function CredentialOrbit({ variant }: { variant: 'trigger' | 'por
     {createPortal(<dialog ref={dialog} aria-label="Verified credentials" className="credential-dialog" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className="p-5 sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-4">
-          <div><p className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-700">Skills backed by credentials</p><h2 className="text-2xl font-bold text-slate-950">Verified credentials</h2><p className="mt-2 text-sm text-slate-500">FutureSkills Prime, HackerRank & NxtWave · {certifications.length} certificates</p></div>
+          <div><p className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-700">Skills backed by credentials</p><h2 className="text-2xl font-bold text-slate-950">Verified credentials</h2><p className="mt-2 text-sm text-slate-500">FutureSkills Prime, HackerRank, NxtWave & Codegnan · {certifications.length} certificates</p></div>
           <button onClick={() => dialog.current?.close()} aria-label="Close credentials" className="rounded-full bg-slate-100 p-2 text-slate-600"><X className="h-5 w-5" /></button>
         </div>
         {selected !== null && <div className="mb-5 rounded-xl bg-slate-50 p-4">
@@ -53,7 +53,7 @@ export default function CredentialOrbit({ variant }: { variant: 'trigger' | 'por
           <a href={certifications[selected].link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">{certifications[selected].provider === 'HackerRank' ? 'Verify on HackerRank' : 'Open certificate'}<ExternalLink className="h-4 w-4" /></a>
           {certifications[selected].provider === 'HackerRank' && <p className="mt-2 text-xs text-slate-500">Credential ID: 40b10b126698</p>}
           {certifications[selected].credentialId && <p className="mt-2 text-xs text-slate-500">Credential ID: {certifications[selected].credentialId}</p>}
-          {certifications[selected].issuedOn && <p className="mt-1 text-xs text-slate-500">Issued {certifications[selected].issuedOn} · {certifications[selected].distinction} category</p>}
+          {certifications[selected].issuedOn && <p className="mt-1 text-xs text-slate-500">Issued {certifications[selected].issuedOn}{certifications[selected].distinction ? ` · ${certifications[selected].distinction} category` : ""}</p>}
         </div>}
         <div className="grid gap-2 sm:grid-cols-2">
           {certifications.map((cert, index) => <button key={cert.title} onClick={() => setSelected(index)} aria-pressed={selected === index} className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors hover:border-blue-300 hover:bg-blue-50 ${selected === index ? 'border-blue-300 bg-blue-50' : 'border-slate-200'}`}>

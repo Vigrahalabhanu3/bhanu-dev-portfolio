@@ -40,7 +40,7 @@ export default function Achievements() {
       <SectionTitle
         title="Achievements"
         highlight="Achievements"
-        subtitle="Certifications and learning milestones from FutureSkills Prime, nasscom and NxtWave"
+        subtitle="Certifications and learning milestones from FutureSkills Prime, nasscom, NxtWave and Codegnan"
       />
 
       {/* ── CERTIFICATIONS ── */}
@@ -246,7 +246,11 @@ export default function Achievements() {
                     {selectedCert.title}
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-slate-500">
-                    {selectedCert.distinction ? `${selectedCert.distinction} category certificate for clearing the Full Stack Web Development Hybrid Training Program assessment. Issued ${selectedCert.issuedOn}.` : "Verified certification earned through hands-on coursework and structured learning in modern web development."}
+                    {selectedCert.provider === "Codegnan IT Solutions"
+                      ? `Module completed as part of Java Full Stack with DSA and Gen AI. Issued ${selectedCert.issuedOn}. Certificate ID: ${selectedCert.credentialId}.`
+                      : selectedCert.distinction
+                        ? `${selectedCert.distinction} category certificate for clearing the Full Stack Web Development Hybrid Training Program assessment. Issued ${selectedCert.issuedOn}.`
+                        : "Verified certification earned through hands-on coursework and structured learning in modern web development."}
                   </p>
                   <a
                     href={selectedCert.link}
