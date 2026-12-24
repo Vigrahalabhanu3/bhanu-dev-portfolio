@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SectionTitle from '../components/SectionTitle';
+import { certifications } from '../data/certifications';
 import { Award, Code2, Users, X, ZoomIn, Zap } from 'lucide-react';
 
 const ABOUT_IMAGE =
@@ -27,7 +28,7 @@ const About: React.FC = () => {
     { number: '5+', text: 'Projects Built' },
     { number: '2+', text: 'Years Experience' },
     { number: '10+', text: 'Technologies' },
-    { number: '10', text: 'Certifications' },
+    { number: String(certifications.length), text: 'Certifications' },
   ];
 
   const values = [
